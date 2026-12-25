@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two passes the divisor test and is admitted, while one is excluded by the lower bound even though it has no other positive divisors.",
+      "clause": "prime",
+      "conclusion": "Every number certified as a prime by this predicate is a prime in the source sense, and each ordinary prime satisfies the predicate.",
+      "definitions": "A natural number is prime precisely when it is at least two and each natural divisor is either one or that number. This is the elementary divisor definition of a prime.",
+      "dependencies": "Only divisibility of natural numbers and the standard elementary characterization of primes enter the predicate. No external decision oracle occurs in the Lean definition.",
+      "hypotheses": "The explicit lower bound excludes both zero and one. The divisor condition applies only to genuine divisors and does not permit improper divisors other than the number itself.",
+      "nonvacuity": "The first two prime numbers, two and three, satisfy the predicate by direct checking of their positive divisor sets.",
+      "quantifiers": "Each number tested for primality and every divisor in the defining condition are natural numbers. The universal divisor test covers all natural divisors of the number being tested.",
+      "scope_and_credit": "The word prime in the native definition and the examples carries its ordinary arithmetic meaning. The audit preserves that meaning without adding a primality convention foreign to the entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At input three the sole smaller prime is two. An equal candidate would have difference zero, which is not the positive smooth number allowed by the rule.",
+      "clause": "smaller",
+      "conclusion": "Each accepted candidate is a strictly smaller prime, exactly as the positive smooth difference in the native maximum rule requires.",
+      "definitions": "The candidate condition demands primality and a strict inequality placing the candidate below the input prime. The difference is taken in the natural numbers.",
+      "dependencies": "The strict inequality makes natural subtraction coincide with the positive difference intended by the source and avoids any issue from truncated subtraction.",
+      "hypotheses": "The strict inequality excludes an equal or larger candidate before natural subtraction is used. The prime predicate excludes zero and one as candidates.",
+      "nonvacuity": "Input three and candidate two satisfy the strict bound and their positive difference is one, so the smaller-prime premise is genuinely realizable.",
+      "quantifiers": "For each input prime the admissibility predicate tests a natural candidate. In the existential conclusions the candidate follows the fixed input number or index.",
+      "scope_and_credit": "The native name field uses a positive smooth difference, and its first example uses a strictly smaller prime. The strict order in Lean makes that implicit restriction explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Gap one is included by choosing both exponents zero. Gap fourteen is rejected because seven divides it, while gap eighteen is admitted as two times the square of three.",
+      "clause": "smooth",
+      "conclusion": "The Lean condition recognizes exactly the positive gaps allowed by the entry. It admits every product of powers of two and three and rejects gaps with other prime divisors.",
+      "definitions": "A positive integer is smooth for the prime bound three precisely when all of its prime divisors are two or three. Its unique prime factorization then gives the product of the respective powers.",
+      "dependencies": "The equivalence uses unique factorization of positive integers and the referenced smooth-number convention, which includes one.",
+      "hypotheses": "The candidate is strictly below the input prime, so the tested difference is positive. The bases two and three are the only permitted primes and no restriction is placed on the size of either exponent.",
+      "nonvacuity": "The examples with gaps one, four and eighteen give three concrete witnesses, including two different choices of zero and nonzero exponents.",
+      "quantifiers": "Two natural exponents are existentially quantified for each proposed gap. Each exponent is independent and may be zero, and either prime base may consequently be absent.",
+      "scope_and_credit": "The name field and the three frozen examples specify the meaning and boundary case of the smoothness requirement. The cited independent statement adopts the same convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the eligible list consists precisely of two and three. It has length two regardless of which order is chosen for the auxiliary witness.",
+      "clause": "rank",
+      "conclusion": "The number of distinct primes at most the endpoint equals the requested index, so the endpoint is exactly the prime of that rank.",
+      "definitions": "The length counts distinct primes through the proposed endpoint, because the neighboring membership clause exhausts the primes at most that endpoint and the endpoint itself is prime.",
+      "dependencies": "Ranking uses the elementary fact that a finite set of mutually distinct primes has cardinality equal to the length of any duplicate-free list enumerating it.",
+      "hypotheses": "Both duplicate freedom and the exact length are required. Neither an ordering hypothesis nor a list of numbers chosen with multiplicity is needed.",
+      "nonvacuity": "For input three the list containing two and three is a concrete admissible witness with the asserted length and no repeated element.",
+      "quantifiers": "At each natural index the formal predicate asks for a finite list of natural numbers without repetitions and with length equal to the index.",
+      "scope_and_credit": "The frozen definition identifies the input with the prime of the stated rank. Its offset field starts with the second prime, and the display acknowledges the historical change.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At endpoint three the membership condition includes two and three and excludes four and five. If two candidate endpoints were distinct, the larger prime would give a strictly larger prime count.",
+      "clause": "initial",
+      "conclusion": "The list describes the exact initial segment of the primes, rather than an arbitrary equally long collection. Its cardinality determines a unique prime endpoint.",
+      "definitions": "A number belongs to the witness list precisely when it is prime and no greater than the proposed endpoint. Requiring the endpoint prime ensures the initial segment includes that endpoint.",
+      "dependencies": "The exhaustive membership condition is used with duplicate freedom and exact length. These requirements jointly encode the conventional ordinal position in the prime sequence.",
+      "hypotheses": "The prime test excludes composite integers from the list, while the endpoint inequality excludes later primes. Conversely every smaller or equal prime must occur.",
+      "nonvacuity": "A finite enumeration of the primes through any fixed prime supplies the required list. The two-element initial segment is a direct boundary witness.",
+      "quantifiers": "The membership biconditional quantifies over all natural numbers. It characterizes the list separately at each input prime and intended index.",
+      "scope_and_credit": "The native name field specifies the prime at the input index, and the revision history explains the offset. No ordering of the auxiliary Lean list is attributed to the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the thirty-first prime the immediately preceding prime fails the gap test. The next prime succeeds, which distinguishes actual maximality from a claim that all immediately preceding primes qualify.",
+      "clause": "largest",
+      "conclusion": "This formalizes the exact maximum, rather than only a lower bound or the existence of some eligible prime. It forces the tabulated value whenever a witness exists.",
+      "definitions": "The greatest admissible predecessor means an eligible candidate that is at least as large as every other prime satisfying the gap rule.",
+      "dependencies": "The natural candidate set lies below the input prime and is finite. The reported nonzero values make the zero fallback irrelevant in this finite target.",
+      "hypotheses": "The eligibility conjunct enforces primality, strict decrease and smoothness. The comparison is made only against numbers that satisfy all three requirements.",
+      "nonvacuity": "The prime three has the eligible candidate two and there is no larger smaller prime. It therefore realizes both eligibility and maximality.",
+      "quantifiers": "The proposed predecessor must itself satisfy the candidate predicate, and every other natural number satisfying that predicate is quantified over in the maximality condition.",
+      "scope_and_credit": "The maximum appears expressly in the frozen name field and is illustrated by the third example. The finite target checks precisely the published data of the sequence author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index maps to two and the last finite index maps to fifty-nine. This checks both inclusive endpoints and prevents an omitted first term.",
+      "clause": "offset",
+      "conclusion": "The first number in the data belongs to input three, and the last belongs to the fifty-ninth prime. All intervening entries receive the correct prime index.",
+      "definitions": "The native offset is two. Thus the first stored value is interpreted at the second prime index, while the original examples counted their positions starting with one.",
+      "dependencies": "The frozen offset field and the revision that removed the extra one from the index in the name explain the two numbering conventions.",
+      "hypotheses": "The same shift applies to every table term, including the final term. The list proof does not use a shifted definition of the primes themselves.",
+      "nonvacuity": "The leading value two at prime input three gives a concrete initial witness and the independently recomputed final value verifies the other endpoint.",
+      "quantifiers": "The finite index type ranges from zero to one less than the list length. Adding two maps those indices bijectively to the second through the fifty-ninth prime positions.",
+      "scope_and_credit": "Sean A. Irvine authored the offset change in revision twenty-two. The source examples retain the earlier numbering and are translated explicitly in the assigned statements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial position is evaluated at prime three and allows gap one. The segment was compared with the native data in its actual order rather than sorted or deduplicated.",
+      "clause": "first",
+      "conclusion": "All entries of this segment matched the independent small-gap search, including the boundary values two and eighty-nine at prime indices two and twenty-five.",
+      "definitions": "The relevant values are taken in order from native data line two. The segment contributes to the same consecutive list whose index is shifted by two.",
+      "dependencies": "The exact segment comparison reads the digits from native data line two. The independent sieve and ascending smooth-gap enumeration verify that each matching value is maximal.",
+      "hypotheses": "Each value is assessed under the common prime rank and smooth-gap maximality rule. Repeated values, when present, describe separate input primes and are retained in order.",
+      "nonvacuity": "The computation identified actual primes achieving the recorded values at the two segment endpoints and at every position between them.",
+      "quantifiers": "The finite index quantifier includes prime positions two through twenty-five, and the literal segment supplies exactly one value for each of these consecutive positions.",
+      "scope_and_credit": "The segment forms part of Lei Zhou's original table retained in the frozen native record. It is a finite data claim separate from the conjectural extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The repeated value one hundred nine occurs because the gap to the immediately preceding prime fails at the thirty-first prime. The segment was compared with the native data in its actual order rather than sorted or deduplicated.",
+      "clause": "second",
+      "conclusion": "All entries of this segment matched the independent small-gap search, including the boundary values ninety-seven and one hundred seventy-nine at prime indices twenty-six and forty-two.",
+      "definitions": "The relevant values are taken in order from native data line three. The segment contributes to the same consecutive list whose index is shifted by two.",
+      "dependencies": "The exact segment comparison reads the digits from native data line three. The independent sieve and ascending smooth-gap enumeration verify that each matching value is maximal.",
+      "hypotheses": "Each value is assessed under the common prime rank and smooth-gap maximality rule. Repeated values, when present, describe separate input primes and are retained in order.",
+      "nonvacuity": "The computation identified actual primes achieving the recorded values at the two segment endpoints and at every position between them.",
+      "quantifiers": "The finite index quantifier includes prime positions twenty-six through forty-two, and the literal segment supplies exactly one value for each of these consecutive positions.",
+      "scope_and_credit": "The segment forms part of Lei Zhou's original table retained in the frozen native record. It is a finite data claim separate from the conjectural extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The repeated value one hundred seventy-nine spans the boundary with the preceding segment. The segment was compared with the native data in its actual order rather than sorted or deduplicated.",
+      "clause": "third",
+      "conclusion": "All entries of this segment matched the independent small-gap search, including the boundary values one hundred seventy-nine and two hundred seventy-one at prime indices forty-three and fifty-nine.",
+      "definitions": "The relevant values are taken in order from native data line four. The segment contributes to the same consecutive list whose index is shifted by two.",
+      "dependencies": "The exact segment comparison reads the digits from native data line four. The independent sieve and ascending smooth-gap enumeration verify that each matching value is maximal.",
+      "hypotheses": "Each value is assessed under the common prime rank and smooth-gap maximality rule. Repeated values, when present, describe separate input primes and are retained in order.",
+      "nonvacuity": "The computation identified actual primes achieving the recorded values at the two segment endpoints and at every position between them.",
+      "quantifiers": "The finite index quantifier includes prime positions forty-three through fifty-nine, and the literal segment supplies exactly one value for each of these consecutive positions.",
+      "scope_and_credit": "The segment forms part of Lei Zhou's original table retained in the frozen native record. It is a finite data claim separate from the conjectural extension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c747c52ac8c274867b6de8369de0f9ea3b4fa5bd3a8f96f3a3c58ce508b60d10",
+  "repository": "lean4human/L4H-20261225-085605-0ED6-ZhouLargestPrimePredecessors",
+  "reviewer_operation": "site-review-vZbeSeMdS4r7_i8B1ppC-NlePM1ZFvxkzrKZGcyQvFg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the exact primality and gap predicates, both aspects of the initial-segment count defining prime rank, strict maximality, the inclusive offset, and all three ordered blocks of native data. The independent computation compared every listed position and verified the examples under their corrected index convention.",
+  "source_digest": "3b13147ba7b7e5dcea1dd776862d8433bd0c36073fa8d4bc84f5c7c67c5a6696",
+  "target_id": "proposition"
+}

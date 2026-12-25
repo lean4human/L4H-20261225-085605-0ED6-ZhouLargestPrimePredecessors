@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "prime number",
+      "id": "prime",
+      "lean_fragment": "2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prime(n)-a(n)",
+      "id": "smaller",
+      "lean_fragment": "zhouIsPrime q ∧ q < p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3-smooth number",
+      "id": "smooth",
+      "lean_fragment": "∃ a b : Nat, p - q = 2 ^ a * 3 ^ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n-th prime number",
+      "id": "rank",
+      "lean_fragment": "ps.Nodup ∧ ps.length = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prime(n) denotes the n-th prime number",
+      "id": "initial",
+      "lean_fragment": "∀ k : Nat, k ∈ ps ↔ zhouIsPrime k ∧ k ≤ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "largest prime number",
+      "id": "largest",
+      "lean_fragment": "zhouPredecessor p q ∧ ∀ r : Nat, zhouPredecessor p r → r ≤ q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prime(n)-a(n)",
+      "id": "offset",
+      "lean_fragment": "zhouPrimeAt (i.val + 2) p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,",
+      "id": "first",
+      "lean_fragment": "2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "97,101,103,107,109,109,127,131,137,137,149,151,157,163,167,173,179,",
+      "id": "second",
+      "lean_fragment": "97,101,103,107,109,109,127,131,137,137,149,151,157,163,167,173,179,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "179,191,193,197,199,211,223,227,229,233,239,239,251,257,263,269,271",
+      "id": "third",
+      "lean_fragment": "179,191,193,197,199,211,223,227,229,233,239,239,251,257,263,269,271",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b182dd23b9f16cfa50018666e8e0ff8270eec2ba",
+  "reading": {
+    "en": {
+      "contribution": "This tests maximality at every position, including the first time the immediately preceding prime fails.",
+      "credit": "Lei Zhou supplied the complete table and the initial rule. Sean A. Irvine changed the indexing in revision twenty-two. The examples retain the original numbering.",
+      "motivation": "When the nearest prime has a forbidden gap, which prime is the first usable one?",
+      "statement": "Let $p_n$ be the $n$th prime with $p_1=2$. For $n\\ge2$, let $a(n)$ be the largest prime $q<p_n$ such that $p_n-q=2^i3^j$ for integers $i,j\\ge0$. If there is no such prime, put $a(n)=0$.\n\nFor $2\\le n\\le59$, the values in order are as follows.\n\n$(a(2),\\ldots,a(7))=(2,3,5,7,11,13)$  \n$(a(8),\\ldots,a(13))=(17,19,23,29,31,37)$  \n$(a(14),\\ldots,a(19))=(41,43,47,53,59,61)$  \n$(a(20),\\ldots,a(25))=(67,71,73,79,83,89)$  \n$(a(26),\\ldots,a(31))=(97,101,103,107,109,109)$  \n$(a(32),\\ldots,a(37))=(127,131,137,137,149,151)$  \n$(a(38),\\ldots,a(43))=(157,163,167,173,179,179)$  \n$(a(44),\\ldots,a(49))=(191,193,197,199,211,223)$  \n$(a(50),\\ldots,a(55))=(227,229,233,239,239,251)$  \n$(a(56),\\ldots,a(59))=(257,263,269,271)$",
+      "title": "The first fifty-eight maximal prime predecessors"
+    },
+    "zh": {
+      "contribution": "逐项核对最大性，包括紧邻的前一个素数首次不符合条件的位置。",
+      "credit": "Lei Zhou 给出完整数表和最初的规则。Sean A. Irvine 在第二十二版更改了下标，例子仍沿用旧编号。",
+      "motivation": "当紧邻的前一个素数之差不符合要求时，往前找到的第一个可用素数是哪一个？",
+      "statement": "按从小到大的顺序记第 $n$ 个素数为 $p_n$，其中 $p_1=2$。对 $n\\ge2$，令 $a(n)$ 为满足 $q<p_n$ 且 $p_n-q=2^i3^j$ 的最大素数 $q$，其中 $i,j$ 为非负整数。若不存在这样的素数，令 $a(n)=0$。\n\n当 $2\\le n\\le59$ 时，各项按下标递增依次为\n\n$(a(2),\\ldots,a(7))=(2,3,5,7,11,13)$  \n$(a(8),\\ldots,a(13))=(17,19,23,29,31,37)$  \n$(a(14),\\ldots,a(19))=(41,43,47,53,59,61)$  \n$(a(20),\\ldots,a(25))=(67,71,73,79,83,89)$  \n$(a(26),\\ldots,a(31))=(97,101,103,107,109,109)$  \n$(a(32),\\ldots,a(37))=(127,131,137,137,149,151)$  \n$(a(38),\\ldots,a(43))=(157,163,167,173,179,179)$  \n$(a(44),\\ldots,a(49))=(191,193,197,199,211,223)$  \n$(a(50),\\ldots,a(55))=(227,229,233,239,239,251)$  \n$(a(56),\\ldots,a(59))=(257,263,269,271)$",
+      "title": "前五十八个最大素数前驱"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-085605-0ED6-ZhouLargestPrimePredecessors",
+  "review_scope": {
+    "boundary_cases": "List position zero refers to the second prime. Each printed value is positive.",
+    "correspondence": {
+      "conclusion": "The greatest permitted predecessor is the listed value at each index.",
+      "correspondence": "Restrict the candidate prime to be strictly smaller before subtracting, so natural subtraction gives the ordinary positive difference. The two natural exponents can both be zero. A list with no duplicates contains precisely the primes up to and including the endpoint. Its length gives the rank of that prime. Each data entry must qualify and be at least every other qualifying prime. The listed positive witnesses exclude the zero fallback.",
+      "definitions": "A prime is a natural number at least two with no positive divisors except one and itself. A permitted difference is a product of nonnegative powers of two and three.",
+      "hypotheses": "All prime indices from two through fifty-nine.",
+      "reviewer": "site-review-vZbeSeMdS4r7_i8B1ppC-NlePM1ZFvxkzrKZGcyQvFg",
+      "scope": "List position zero refers to the second prime. Each printed value is positive.",
+      "source_statement": "Let $p_n$ be the $n$th prime with $p_1=2$. For $n\\ge2$, let $a(n)$ be the largest prime $q<p_n$ such that $p_n-q=2^i3^j$ for integers $i,j\\ge0$. If there is no such prime, put $a(n)=0$.\n\nFor $2\\le n\\le59$, the values in order are as follows.\n\n$(a(2),\\ldots,a(7))=(2,3,5,7,11,13)$  \n$(a(8),\\ldots,a(13))=(17,19,23,29,31,37)$  \n$(a(14),\\ldots,a(19))=(41,43,47,53,59,61)$  \n$(a(20),\\ldots,a(25))=(67,71,73,79,83,89)$  \n$(a(26),\\ldots,a(31))=(97,101,103,107,109,109)$  \n$(a(32),\\ldots,a(37))=(127,131,137,137,149,151)$  \n$(a(38),\\ldots,a(43))=(157,163,167,173,179,179)$  \n$(a(44),\\ldots,a(49))=(191,193,197,199,211,223)$  \n$(a(50),\\ldots,a(55))=(227,229,233,239,239,251)$  \n$(a(56),\\ldots,a(59))=(257,263,269,271)$"
+    },
+    "dependencies": "Natural numbers, divisibility, powers, order and finite lists.",
+    "domains": "A prime is a natural number at least two with no positive divisors except one and itself. A permitted difference is a product of nonnegative powers of two and three.",
+    "nonvacuity": "The prime three has the witness two with gap one. The prime one hundred twenty-seven has predecessor one hundred nine with gap eighteen.",
+    "preparer": "site-publication-b182dd23b9f16cfa50018666e8e0ff8270eec2ba",
+    "reviewer": "site-review-vZbeSeMdS4r7_i8B1ppC-NlePM1ZFvxkzrKZGcyQvFg",
+    "source_sha256": "3b13147ba7b7e5dcea1dd776862d8433bd0c36073fa8d4bc84f5c7c67c5a6696",
+    "target_digest": "aa8785e7ff6ec938660d8c2fd2ad125cc19c2d2ecd669fab9b289b1cc21403a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lei Zhou"
+    ],
+    "locator": "OEIS A394660, revision thirty, lines two through five, the fifty-eight data values and maximum rule. See line twenty-nine for the offset.",
+    "path": "README.md",
+    "prior_credit": "Lei Zhou supplied the complete table and the initial rule. Sean A. Irvine changed the indexing in revision twenty-two. The examples retain the original numbering.",
+    "revision": "b182dd23b9f16cfa50018666e8e0ff8270eec2ba",
+    "sha256": "3b13147ba7b7e5dcea1dd776862d8433bd0c36073fa8d4bc84f5c7c67c5a6696"
+  },
+  "source_digest": "3b13147ba7b7e5dcea1dd776862d8433bd0c36073fa8d4bc84f5c7c67c5a6696",
+  "sources": {
+    "README.md": {
+      "sha256": "3b13147ba7b7e5dcea1dd776862d8433bd0c36073fa8d4bc84f5c7c67c5a6696"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Init\n\ndef zhouIsPrime (p : Nat) : Prop :=\n  2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p\n\ndef zhouPredecessor (p q : Nat) : Prop :=\n  zhouIsPrime q ∧ q < p ∧ ∃ a b : Nat, p - q = 2 ^ a * 3 ^ b\n\ndef zhouPrimeAt (n p : Nat) : Prop :=\n  zhouIsPrime p ∧ ∃ ps : List Nat, ps.Nodup ∧ ps.length = n ∧\n    ∀ k : Nat, k ∈ ps ↔ zhouIsPrime k ∧ k ≤ p\n\ndef zhouGreatest (p q : Nat) : Prop :=\n  zhouPredecessor p q ∧ ∀ r : Nat, zhouPredecessor p r → r ≤ q\n\ndef wishpool_target_prop : Prop :=\n  let values : List Nat :=\n    [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,\n     97,101,103,107,109,109,127,131,137,137,149,151,157,163,167,173,179,\n     179,191,193,197,199,211,223,227,229,233,239,239,251,257,263,269,271]\n  ∀ i : Fin values.length, ∃ p : Nat,\n    zhouPrimeAt (i.val + 2) p ∧ zhouGreatest p (values.get i)\n",
+    "state": "preparing",
+    "target_digest": "aa8785e7ff6ec938660d8c2fd2ad125cc19c2d2ecd669fab9b289b1cc21403a8"
+  },
+  "target_id": "proposition"
+}
